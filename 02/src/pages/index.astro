@@ -1,0 +1,25 @@
+---
+import "../styles/global.css";
+import MainLayout from "../layouts/MainLayout.astro";
+import type { PokemonListResult } from "../interfaces/pokemon-list.response";
+import PokemonCard from "../componentes/PokemonCard.astro";
+
+const api = await fetch("https://pokeapi.co/api/v2/pokemon");
+const data = (await api.json()) as PokemonListResult;
+---
+
+<MainLayout title="Home">
+	<h1 class="text-4xl text-white">Lista:</h1>
+
+	<section
+	aria-label="Lista"
+	class="grid grid-cols-1 sm:grid-cols-4 md:grid-cols-5 gap 4"
+	>
+		{
+			data.results.map((pokemon) => {
+				const numero = pokemon.url.split("/");
+				return <PokemonCard name={pokemon.name} numero={numero[6]} />;
+			})
+		}
+	</section>
+</MainLayout>

@@ -1,0 +1,50 @@
+---
+import type { GetStaticPaths } from "astro";
+import "../../styles/global.css";
+import MainLayout from "../../layouts/MainLayout.astro";
+import type { PokemonListResult } from "../../interfaces/pokemon-list.response";
+import PokemonCard from "../../componentes/PokemonCard.astro";
+
+export const getStaticPaths = (async({ paginate }) => {
+    const api = await fetch("https://pokeapi.co/api/v2/pokemon?limit=151");
+    const { results } = (await api.json()) as PokemonListResult;
+
+
+    return paginate(results, {pageSize: 20});
+
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+
+const pageup = ">";
+const pagedown = "<";
+---
+
+<MainLayout title="Home">
+	<h1 class="text-4xl text-white">Lista:</h1>
+    <section
+	aria-label="Lista"
+	class="grid grid-cols-1 sm:grid-cols-4 md:grid-cols-5 gap 4"
+	>
+{
+			page.data.map(({name, url}) => {
+				const numero = url.split("/");
+				return <PokemonCard name={name} numero={numero[6]} />;
+			})
+		}
+    </section>
+    <section
+    class=" flex justify-center items-center gap-4 mt-4"
+    
+    >
+    <a href={page.url.prev } 
+    class:list={["block bg-blue-500 items-center text-3xl text-white p-2 rounded-md w-10 h-auto", {"bg-gray-400 cursor-not-allowed disabled": !page.url.prev}]}>{pagedown}</a> 
+    <span 
+    class:list="text-xl font-bold">{page.currentPage}</span>
+    <a href={page.url.next}  
+    class:list={["block bg-blue-500 items-center text-3xl text-white p-2 rounded-md w-10 h-auto", {"bg-gray-400 cursor-not-allowed disabled:": !page.url.next}]}>{pageup}</a>
+    </section>
+</MainLayout>
+
+    
+

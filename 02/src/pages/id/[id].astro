@@ -1,0 +1,40 @@
+---
+import MainLayout  from "../../layouts/MainLayout.astro"
+import PokemonCard from "../../componentes/PokemonCard.astro"
+import type { PokemonListResult } from "../../interfaces/pokemon-list.response";
+
+import type { GetStaticPaths } from "astro";
+import { parse } from "astro:schema";
+
+
+export const getStaticPaths = (async () => {
+
+    const data = await fetch("https://pokeapi.co/api/v2/pokemon?limit=151");
+    const { results } = await data.json() as PokemonListResult;
+
+    return results.map(({name, url}) => {
+        const id = url.split("/")[6];
+        return {
+            params: {id: id},
+            props: {name: name, url: url}
+        }
+    });
+}) satisfies GetStaticPaths;
+
+
+    const {id} = Astro.params;
+    const {url,name} = Astro.props;
+
+    const split = url.split("/");
+
+    const volver = "<--";
+
+    const link: number = Math.ceil((parseInt(id)/20));
+   
+---
+
+
+<MainLayout title={name}>
+    <PokemonCard name={name} numero={split[6]} />
+    <a href=`/pokemon/${link}` class="block text-center text-3xl border-2 border-solid border-gray-700 bg-gray-600 rounded mx-auto w-15" > {volver}</a>
+</MainLayout>
