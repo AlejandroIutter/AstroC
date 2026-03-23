@@ -2,6 +2,7 @@
 import MainLayout from "../../layouts/MainLayout.astro";
 import PokemonCard from "../../componentes/PokemonCard.astro";
 import type { PokemonListResult } from "../../interfaces/pokemon-list.response";
+import { Icon } from "astro-icon/components";
 
 import type { GetStaticPaths } from "astro";
 
@@ -28,5 +29,11 @@ const volver = "<--";
 
 <MainLayout title={name}>
     <PokemonCard name={name} numero={split[6]} />
-    <a href="/" class="block text-center text-3xl border-2 border-solid border-gray-700 bg-gray-600 rounded mx-auto w-15" > {volver}</a>
+    <div>
+        <a href="/" class="block text-center text-3xl border-2 border-solid border-gray-700 bg-gray-600 rounded mx-auto w-15" > {volver}</a>
+        <button>
+            <Icon name="heart-empty" size={50}/>
+            <Icon name="heart-full" size={50}/>
+        </button>
+    </div>
 </MainLayout>

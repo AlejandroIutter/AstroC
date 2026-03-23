@@ -3,13 +3,17 @@ import "../styles/global.css";
 import MainLayout from "../layouts/MainLayout.astro";
 import type { PokemonListResult } from "../interfaces/pokemon-list.response";
 import PokemonCard from "../componentes/PokemonCard.astro";
+import Titulo from "../componentes/Titulo.astro";
 
 const api = await fetch("https://pokeapi.co/api/v2/pokemon");
 const data = (await api.json()) as PokemonListResult;
 ---
 
 <MainLayout title="Home">
-	<h1 class="text-4xl text-white">Lista:</h1>
+<Titulo>
+<h1 class="text-4xl text-white">Listado</h1>
+</Titulo>
+
 
 	<section
 	aria-label="Lista"
